@@ -1,4 +1,4 @@
-# We Are Shortlisted: Execution Plan
+# Our Next Execution Plan
 
 Based on the official timeline (as shown on the event page, 15 Dec 2026). Re-check exact times, submission format and rules on the portal; anything marked **confirm** is not stated on the timeline graphic.
 
