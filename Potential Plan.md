@@ -123,6 +123,5 @@ Based on the official timeline (as shown on the event page, 15 Dec 2026). Re-che
 
 ---
 
-**Working Rule:** At the end of each day, record whether the gate passed. If it did not, follow the fallback actions for that gate and adjust project claims to reflect the demonstrated capabilities.
+**Working Rule:** At the end of each day, will record the gate passed. If it did not, follow the fallback actions for that gate and adjust project claims to reflect the demonstrated capabilities.
 - **Strong:** the app runs the model on a phone and switches between two real speakers, with measured numbers.
-- **Finale win condition:** the live demo on the iQOO 16 works, the numbers on screen match the logs, and every claim is true.
