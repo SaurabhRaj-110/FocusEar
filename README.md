@@ -1,5 +1,15 @@
 # FocusEar
 
+<p align="center">
+  <a href="https://saurabhraj-110.github.io/FocusEar/">
+    <img src="https://img.shields.io/badge/🚀_LAUNCH-INTERACTIVE_PROTOTYPE-F58220?style=for-the-badge" alt="Launch FocusEar Interactive Prototype">
+  </a>
+</p>
+
+<p align="center">
+  <strong>Try the interactive prototype directly in your browser — no installation required.</strong>
+</p>
+
 ### Choose the Face. Focus on the Voice.
 
 > **Project status (read first):** FocusEar is a concept with an **interactive UI prototype**. The prototype demonstrates the intended rear-camera interaction (tap a face, switch speakers, failure states, privacy) with separate Demo and Live capture modes. It does **not** yet separate real speakers. The audio-visual extraction model is **not integrated**, nothing has been run on the iQOO 16, and **no performance numbers have been measured**. See [Feature status](#feature-status).
