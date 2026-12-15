@@ -4,8 +4,6 @@
 
 > **Project status (read first):** FocusEar is a concept with an **interactive UI prototype**. The prototype demonstrates the intended rear-camera interaction (tap a face, switch speakers, failure states, privacy) with separate Demo and Live capture modes. It does **not** yet separate real speakers. The audio-visual extraction model is **not integrated**, nothing has been run on the iQOO 16, and **no performance numbers have been measured**. See [Feature status](#feature-status).
 
-Competition: iQOO Builders Cup, India Edition (AI + mobile hackathon). Track: Productivity.
-
 ---
 
 ## Contents
