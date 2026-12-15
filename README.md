@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <strong>Try the interactive prototype directly in your browser — No Installation.</strong>
+  <strong>Try the interactive prototype directly in your browser — No Installation Required.</strong>
 </p>
 
 ### Choose the Face. Focus on the Voice.
