@@ -2,125 +2,127 @@
 
 Based on the official timeline (as shown on the event page, 15 Dec 2026). Re-check exact times, submission format and rules on the portal; anything marked **confirm** is not stated on the timeline graphic.
 
-## 1. Day 0: Dec 15 to 16 (shortlist day)
+## 16 December — Gate 1: Laptop Audio Extraction
 
-- [ ] Read the shortlist email or portal message: submission format, deadline time, mentor assignment, credit instructions.
-- [ ] Assign roles (section 7) and agree a single communication channel.
-- [ ] Freeze the repo main branch; work on feature branches; commit often (a visible history supports integrity scoring).
-- [ ] Book the mentor's first call. Bring the questions in section 8.
-- [ ] Decide what the credits will be used for (section 9) before spending any.
-- [ ] Gather: one or two Android phones with USB debugging, wired USB-C headphones, a laptop with a GPU if available, a quiet room and a noisy playlist for tests.
+### Tasks
+- Follow the instructions in [`gate_test/README.md`](../gate_test/README.md).
+- Run a pre-trained Audio-Visual Target Speaker Extraction (AV-TSE) model on a laptop. Prefer Falcon-LRS2, after checking its licence and model card.
+- Use a mixed-audio input containing two speakers.
+- Extract Speaker A and Speaker B as separate audio outputs.
+- Listen to both outputs and confirm that the intended speakers are audibly separated.
+- Run the evaluation to generate the first SI-SDR and WER results.
 
-## 2. Prototype window: Dec 16 to 20
+### Gate 1 Pass Criteria
+- Both speakers are extracted audibly and reliably from the mixed input.
+- The first SI-SDR and WER results are generated.
 
-Each day has an exit criterion. If it is missed, apply the fallback, do not push on blindly.
+### If the Gate Is Not Passed
+- Try alternative model(s).
+- Narrow or amend the scope of claims to match what has actually been demonstrated.
+- Seek mentor guidance where needed.
 
-### Dec 16: Gate 1, prove extraction on a laptop
-- Follow `gate_test/README.md`. Run a pretrained AV-TSE checkpoint (first choice: Falcon-LRS2; code and weights stated as Apache-2.0 in its README, re-verify the model card; record repo commit and checkpoint revision).
-- Record two overlapping speakers, produce output for Speaker A and Speaker B from the same mixture.
-- Exit: audible, repeatable extraction plus the first SI-SDR and WER rows.
-- Fallback: try the larger checkpoint or another dataset variant; improve mouth-crop preprocessing; if still failing, re-scope the claim to "integration in progress" and ask the mentor about alternatives.
+---
 
-### Dec 17: Android shell
-- Kotlin app: rear-camera preview (CameraX), microphone capture, wired-headphone playback test, permissions and lifecycle.
-- Face and mouth tracking with a mobile landmark model; stable IDs; tap to select.
-- Exit: APK installs by `adb install`, shows live rear camera, selectable faces and a live mic level on a real phone.
+## 17 December — Android App Development
 
-### Dec 18: Inference path
-- Export the audio and visual parts to a mobile runtime; verify outputs match the laptop on identical inputs before optimising.
-- Build the model adapter, the A/V synchronisation (shared clock, clap-test offset) and window stitching.
-- Exit: extracted audio audible from the app, even if slow. Record whether it runs on CPU, GPU or NPU, from the profiler, not assumption.
-- Fallback: if export fails, test a second runtime or a smaller model; if the phone cannot keep up, document exactly what runs where (hybrid, disclosed) while continuing on-device work.
+### Tasks
+- Develop a native Android app using Kotlin.
+- Use CameraX to display the phone's back-camera image.
+- Implement audio recording and playback.
+- Play recorded audio through wired earphones.
+- Implement and check camera and microphone permissions.
+- Handle the Android app lifecycle correctly.
+- Add on-device face and mouth detection to identify visible faces.
+- Allow the user to tap a face to select it.
+- Maintain a consistent face ID across sessions.
+- Display microphone volume.
 
-### Dec 19: Measure and harden
-- Per-window compute, end-to-end delay, switch delay, memory, temperature over a sustained run.
-- Implement target-lost behaviour from real tracking, not just the demo menu.
-- Run the evaluation protocol (`docs/EVALUATION_PLAN.md`) on at least the synthetic mixes and a few staged real ones.
-- Exit: first measured table, desktop and Android kept separate.
+### Pass Criteria
+- Successfully install the app on a real Android phone using `adb install`.
+- Run the app on the phone.
+- Display the back-camera image and allow the user to tap and select faces.
+- Show microphone volume.
 
-### Dec 20: Submit
-- Update README, status table, limitations and results to match reality. Remove any claim without a measurement.
-- Record a 60 to 90 second demo that is clearly labelled as a recording.
-- Submit early, not at the deadline (confirm the exact time); verify the repo and links in a signed-out window.
+---
 
-## 3. Dec 21 to 25: between submission and the final
+## 18 December — Gate 2: Model on Mobile
 
-- **Dec 21:** rest, fix issues the mentor flagged, improve evidence, do not add features.
-- **Dec 22:** Top 15 announced. Branch the plan below.
-  - **If selected:** go to section 6 and start logistics and device preparation.
-  - **If not selected:** document results and lessons in the repo, publish an honest write-up, and keep the project alive as a measured prototype.
-- **Dec 23 to 25 (finalists):**
-  - Travel and accommodation for Bengaluru; carry chargers, USB-C cable, wired headphones, adaptors.
-  - Pre-build everything that does not need the iQOO 16: model files in the exact export format, an APK that runs on our test phone, a one-command install script.
-  - Rehearse the pitch twice. Prepare a backup recording labelled as such.
-  - Write the finale checklist and the profiling script so the 30 hours are spent building, not remembering commands.
-  - Learn the iQOO 16 from public documentation: Android version, supported APIs, what the platform exposes for profiling (verify; do not assume NPU access).
+### Tasks
+- Export the model for mobile execution.
+- Before optimisation, compare mobile outputs with laptop outputs using the same inputs and confirm that they match.
+- Develop the model interface within the Android app.
+- Synchronise audio and video, using clapping to establish the audio/video offset.
+- Implement window stitching so processed windows form a continuous output.
+- Profile execution and record whether the model uses CPU, GPU and/or NPU. Report only what the profiler confirms.
 
-## 4. The Finale: Dec 26 and 27, 30 hours on the iQOO 16
+### Gate 2 Pass Criteria
+- Audio is audibly extracted through the app on the mobile device, even if processing is slow.
+- The execution hardware (CPU, GPU and/or NPU) is identified using profiler evidence, not assumptions.
 
-The official workflow is: pick model, quantise, adb install, profile, demo. Our hour plan (adjust to the actual schedule):
+### If the Gate Is Not Passed
+- Try alternative model(s) and/or reduce the model size.
+- Clearly declare any hybrid processing approach. Do not describe it as fully on-device processing.
 
-| Hours | Goal | Output |
-|---|---|---|
-| 0 to 2 | Unbox, enable USB debugging, `adb install` our existing APK, verify camera, mic, headphones, airplane mode | Screenshot or log proving the app runs on the iQOO 16 |
-| 2 to 6 | Run the model on the device on CPU first; fix any operator or shape issues | First on-device extracted audio, with logged time per window |
-| 6 to 12 | Try GPU or NPU delegates; confirm which actually executes; quantise and compare quality against full precision | Delegate evidence, quality-versus-speed table |
-| 12 to 18 | A/V sync calibration on this phone; stabilise tracking; implement switch behaviour and target lost | Repeatable two-speaker tap-to-switch |
-| 18 to 22 | Sustained run: ten minutes, temperature, memory, dropouts; fix the worst problem | Measured performance table |
-| 22 to 26 | Evaluation on staged mixes with WER and SI-SDR; update docs and numbers | Results that match the demo |
-| 26 to 28 | Freeze features; rehearse the live demo; record backup | Final build tagged in git |
-| 28 to 30 | Buffer, charge, final check of airplane mode and headphones | Ready |
+---
 
-Rules for the weekend: sleep in shifts; one person owns the profiler log; no new features after hour 26; commit regularly.
+## 19 December — Gate 3: Assess and Strengthen
 
-### Live pitch outline (adapt `docs/DEMO_SCRIPT.md`, Script B)
-1. The problem in one sentence.
-2. Live: raw mixture, tap Speaker A, tap Speaker B, with the judge listening on wired headphones.
-3. Show measured telemetry from the real log: compute time, delay, switch delay.
-4. Show the target-lost state and say honestly what fails.
-5. State exactly what is on-device, what was measured, and what is next.
+### Tasks
+- Measure processing time per window.
+- Measure speaker-switching time.
+- Monitor power usage and device temperature during prolonged operation.
+- Implement target-loss behaviour using real face tracking, not only the sample menu.
+- Run the evaluation process described in [`EVALUATION_PLAN.md`](EVALUATION_PLAN.md) on:
+  - Synthetic data.
+  - Manually prepared real data.
+- Maintain separate records for desktop and Android measurements.
+- Prepare the first assessment summary, including test conditions, results and limitations.
 
-## 5. Roles by team size
+### Gate 3 Pass Criteria
+- A first assessment summary is complete.
+- Performance and reliability have been assessed using recorded measurements.
+- Desktop and Android results are clearly separated.
 
-| Team of | Allocation |
-|---|---|
-| 1 | Sequence the work: model gate, then Android shell, then integration. Cut captions and recording completely. Lean on the mentor. |
-| 2 | Person A: model, export, evaluation. Person B: Android app, tracking, audio and sync. Both: demo and documentation. |
-| 3 | Add Person C: evidence, evaluation scripts, testing, docs, pitch and logs. |
+### If the Gate Is Not Passed
+- Consider shorter processing windows or a lower processing rate.
+- Narrow the claims to match demonstrated performance (for example, listening assistance and notes rather than real-time lip synchronisation).
+- Record limitations transparently.
 
-## 6. Questions for the mentor (first call)
+---
 
-1. How hybrid processing is treated in scoring if full on-device inference is not achieved.
-2. Whether iQOO 16 units or specifications are available before the finale, and which profiling tools and NPU APIs are supported.
-3. Exact submission format, deadline time and what HackTracker measures for integrity.
-4. Whether the USD 50 credits can be used for model hosting or only for development help.
-5. Advice on a smaller or lower-latency model given the 0.7 to 0.8 s designed delay documented for Falcon on a laptop.
-6. Which on-device runtimes other teams are succeeding with.
+## 20 December — Gate 4: Submission
 
-## 7. Using the AI credits (USD 50)
+### Tasks
+- Update the repository README and relevant results tables.
+- Document restrictions, limitations and any hybrid processing accurately.
+- Ensure all reported figures are supported by measurements and logs.
+- Create a **60–90 second demonstration video**, clearly labelled as a demonstration.
+- Check that repository documentation, tables and video describe the same tested build and results.
 
-- Use them for development help: code review, debugging exports, writing tests, documentation.
-- Do not use them to run the speech extraction remotely and then call it on-device. If any remote step is ever used for convenience during development, keep it out of the demo path and disclose it.
-- Keep a short log of what was spent on what.
+### Gate 4 Pass Criteria
+- README and results tables are updated.
+- Restrictions and limitations are clearly stated.
+- A 60–90 second demonstration video is ready.
+- All claims are factual and supported by recorded evidence.
 
-## 8. Decision gates and fallbacks
+---
 
-| Gate | Pass | If it fails |
-|---|---|---|
-| G1 (Dec 16) laptop extraction | Audible, repeatable | Try another checkpoint; re-scope claim; ask mentor |
-| G2 (Dec 18) model runs inside the Android app | Extracted audio from the app | Second runtime or smaller model; disclose any hybrid |
-| G3 (Dec 19) acceptable delay and stability | Measured, sustained | Shorter window, lower rate, narrower promise (listening aid and notes, not live lip-sync) |
-| G4 (Finale hour 6) runs on the iQOO 16 | Logged on-device output | CPU-only path; present measured results as they are |
+## Evidence and Integrity Requirements (16–20 December)
 
-## 9. Integrity and evidence log
+- Keep evaluation logs in `eval/results_private/`.
+- Maintain a brief `EVIDENCE.md` record containing:
+  - Date.
+  - Git commit.
+  - Device.
+  - Command or test procedure.
+  - Outcome.
+- Use real data for screenshots and video recordings.
+- Do not invent statistics, collaborations or customer statements.
+- Credit third parties for their work and results.
+- Do not add videos of people to Git if they contain private or sensitive material.
 
-- Keep `eval/results_private/` runs and a short `EVIDENCE.md` (not committed if it holds recordings of people): date, commit, device, command, result.
-- Screenshots and screen recordings are taken from real runs only.
-- No fabricated percentages, partnerships or testimonials.
-- Third-party results are attributed to their authors.
+---
 
-## 10. Success definition
-
-- **Minimum credible:** the repo shows honest documentation, tested logic, and a measured laptop gate, with a clear on-device plan.
+**Working Rule:** At the end of each day, record whether the gate passed. If it did not, follow the fallback actions for that gate and adjust project claims to reflect the demonstrated capabilities.
 - **Strong:** the app runs the model on a phone and switches between two real speakers, with measured numbers.
 - **Finale win condition:** the live demo on the iQOO 16 works, the numbers on screen match the logs, and every claim is true.
