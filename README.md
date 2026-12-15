@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://saurabhraj-110.github.io/FocusEar/">
-    <img src="https://img.shields.io/badge/🚀_LAUNCH-INTERACTIVE_PROTOTYPE-F58220?style=for-the-badge" alt="Launch FocusEar Interactive Prototype">
+    <img src="https://img.shields.io/badge/ INTERACTIVE_PROTOTYPE-F58220?style=for-the-badge" alt="Launch FocusEar Interactive Prototype">
   </a>
 </p>
 
