@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FocusEar: Choose the Face. Focus on the Voice.</title>
+<meta name="claude:search" content="FocusEar is an interactive prototype of a phone app that lets you tap a person's face to hear their voice more clearly in noisy rooms. It has a home page, a live listening screen with camera preview, speaker switching, mic level and demo captions, and a privacy and status page. Warm ivory and orange editorial design. Related: assistive listening, cocktail party problem, audio-visual speech extraction.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4EBD8;--ink:#171614;--acc:#F58220;--card:#FBF6EA;--mut:#6E6A60;--blue:#8FA6B8;--line:#171614;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171614;--ink:#F4EBD8;--card:#22201C;--mut:#A9A294;--line:#F4EBD8}}
+:root[data-theme="dark"]{--bg:#171614;--ink:#F4EBD8;--card:#22201C;--mut:#A9A294;--line:#F4EBD8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:17px;line-height:1.5}
+h1,h2,h3{margin:0;line-height:.98;letter-spacing:-.03em;font-weight:800}
+h1{font-size:clamp(46px,11vw,120px)}h2{font-size:clamp(32px,6vw,56px)}h3{font-size:22px;letter-spacing:-.01em}
+p{margin:0 0 12px}
+a,button{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1.5px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;max-width:1120px;margin:0 auto}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.03em;background:none;border:0;padding:0;display:flex;align-items:center;gap:8px}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--acc);display:inline-block;border:1.5px solid var(--line)}
+.pill{display:flex;gap:4px;border:1.5px solid var(--line);border-radius:999px;padding:4px}
+.pill button{border:0;background:none;border-radius:999px;padding:6px 14px}
+.pill button[aria-current=page]{background:var(--ink);color:var(--bg)}
+.btn{border:1.5px solid var(--line);background:var(--acc);color:#171614;border-radius:999px;padding:14px 26px;font-weight:600}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:20px}
+.hero{display:grid;gap:32px;padding:48px 0 40px;align-items:center}
+@media(min-width:860px){.hero{grid-template-columns:1.15fr .85fr}}
+.hero p.lead{font-size:20px;max-width:34ch;margin:20px 0 24px}
+.grid3{display:grid;gap:16px}
+@media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
+section{padding:36px 0}
+.sec-h{margin-bottom:20px}
+.privacy-band{background:var(--ink);color:var(--bg);border-radius:32px;padding:32px 24px}
+.privacy-band .card{background:transparent;border-color:var(--bg);color:var(--bg)}
+.badge{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600}
+.badge.sim{background:var(--acc);color:#171614}
+footer{border-top:1.5px solid var(--line);padding:24px 0 40px;color:var(--mut);font-size:15px}
+/* listen */
+.listen{display:grid;gap:24px;padding:28px 0 48px}
+@media(min-width:900px){.listen{grid-template-columns:420px 1fr;align-items:start}}
+.phone{border:2px solid var(--line);border-radius:40px;padding:12px;background:var(--card);max-width:420px;width:100%;margin:0 auto}
+.stage{position:relative;aspect-ratio:3/4;border-radius:28px;overflow:hidden;background:#D9CDB4;border:1.5px solid var(--line);touch-action:manipulation}
+.stage video,.stage svg.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage video{transform:scaleX(-1)}
+.mk{position:absolute;transform:translate(-50%,-50%);width:26%;aspect-ratio:1;border:2px dashed #171614;border-radius:18px;background:transparent;padding:0}
+.mk span{position:absolute;left:-2px;top:calc(100% + 6px);white-space:nowrap;background:#171614;color:#F4EBD8;border-radius:999px;padding:2px 10px;font-size:13px}
+.mk.on{border:4px solid var(--acc);border-style:solid;box-shadow:0 0 0 4px rgba(245,130,32,.3)}
+.mk.on span{background:var(--acc);color:#171614;font-weight:600}
+.tag{position:absolute;left:10px;top:10px;z-index:2}
+.status{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 2px}
+.st{border:1.5px solid var(--line);border-radius:14px;padding:8px 10px;font-size:14px;line-height:1.3}
+.st b{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mut);margin-right:6px}
+.dot.live{background:#2E9E5B}
+canvas{width:100%;height:84px;display:block;border:1.5px solid var(--line);border-radius:16px;background:var(--bg)}
+.target{font-size:clamp(30px,5vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1;margin:14px 2px 10px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.cap{margin-top:16px}
+.cap p{border-left:5px solid var(--blue);padding-left:12px;margin-bottom:10px}
+.cap p.s1{border-color:var(--acc)}
+.cap small{display:block;color:var(--mut);font-weight:600}
+.err{border:1.5px solid var(--line);background:var(--acc);border-radius:14px;padding:10px 14px;margin-top:10px;color:#171614}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td,th{border-top:1.5px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+.ok{font-weight:800}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.mk.on{animation:p .5s ease-out}@keyframes p{from{transform:translate(-50%,-50%) scale(1.15)}}}
+
+.seg{display:flex;border:1.5px solid var(--line);border-radius:999px;padding:4px;gap:4px;margin:2px 0 10px}
+.seg button{flex:1;min-height:44px;border:0;background:none;border-radius:999px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.banner{border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;font-weight:700;font-size:14px;margin-bottom:10px}
+.banner.demo{background:var(--acc);color:#171614}.banner.live{background:var(--card)}
+.hint,.note{font-size:14px;color:var(--mut);margin:8px 2px}
+.meter{margin-top:14px}.meter h3{margin-bottom:8px}
+.nomodel{border:1.5px dashed var(--line);border-radius:16px;padding:22px 16px;color:var(--mut);min-height:84px}
+select{font:inherit;max-width:100%;margin-top:6px;display:block;padding:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.btn,.pill button,.mk{min-height:44px}
+.mk{border-color:#171614;background:rgba(255,255,255,.18)}
+.mk.on{background:rgba(245,130,32,.12)}
+.mk span{background:#F4EBD8;color:#171614;border:1.5px solid #171614}
+.mk.on span{background:var(--acc);color:#171614;border-color:#171614}
+@media(min-width:900px){.listen{grid-template-columns:440px 1fr}}
+</style>
+</head>
+<body>
+<header><nav>
+<button class="logo" data-go="home" aria-label="FocusEar home"><i></i>FocusEar</button>
+<div class="pill" role="navigation" aria-label="Main">
+<button data-go="home" aria-current="page">Home</button><button data-go="listen">Listen</button><button data-go="privacy">Privacy</button>
+</div></nav></header>
+
+<main>
+<!-- HOME -->
+<div id="v-home" class="wrap">
+<div class="hero">
+<div>
+<h1>Choose the face. Focus on the voice.</h1>
+<p class="lead">FocusEar is an assistive listening concept: point your phone at a group, tap the person you want to hear, and the app is designed to bring their voice forward.</p>
+<p class="badge sim">Prototype status: interface demo. No speech is extracted yet.</p><div class="row" style="margin-top:14px"><button class="btn" data-go="listen">Try FocusEar</button><button class="btn alt" data-go="privacy">What works today</button></div>
+</div>
+<svg viewBox="0 0 320 420" role="img" aria-label="A phone showing three people, with one face selected by an orange frame" style="width:100%;max-width:340px;margin:0 auto">
+<rect x="20" y="10" width="280" height="400" rx="40" fill="#FBF6EA" stroke="#171614" stroke-width="3"/>
+<rect x="38" y="40" width="244" height="270" rx="26" fill="#D9CDB4" stroke="#171614" stroke-width="2"/>
+<g stroke="#171614" stroke-width="2.5" fill="#F4EBD8"><circle cx="95" cy="150" r="30"/><circle cx="170" cy="135" r="34"/><circle cx="237" cy="155" r="28"/></g>
+<g fill="#171614"><path d="M62 255q33-70 66 0z"/><path d="M130 255q40-80 80 0z"/><path d="M205 255q32-66 64 0z"/></g>
+<rect x="128" y="92" width="84" height="84" rx="16" fill="none" stroke="#F58220" stroke-width="6"/>
+<rect x="128" y="186" width="84" height="24" rx="12" fill="#F58220"/><text x="170" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="#171614">Speaker 2</text>
+<path d="M60 350h20M92 335v30M104 345v10M116 325v50M128 340v20M140 348v4M152 332v36M164 344v12M176 322v56M188 340v20M200 346v8M212 334v32M224 344v12M236 350h20" stroke="#F58220" stroke-width="5" stroke-linecap="round"/>
+</svg>
+</div>
+
+<section><h2 class="sec-h">Three taps from noise to one voice.</h2>
+<div class="grid3">
+<div class="card"><h3>1. Select your speaker</h3><p>Point the camera at the group. Tap the face of the person you need to hear.</p></div>
+<div class="card"><h3>2. Focus on their voice</h3><p>The intended AI model reads that person’s lip motion alongside the microphone audio to pick out their speech.</p></div>
+<div class="card"><h3>3. Switch instantly</h3><p>Someone else starts talking? Tap their face and the listening target changes.</p></div>
+</div></section>
+
+<section><h2 class="sec-h">Why it has to be a phone.</h2>
+<div class="grid3">
+<div class="card"><h3>Camera and mic together</h3><p>Lip video and audio must line up closely in time. A phone has both in one device.</p></div>
+<div class="card"><h3>Low delay</h3><p>Live conversation cannot wait on a network round trip.</p></div>
+<div class="card"><h3>Touch to choose</h3><p>The screen is how you say who you mean.</p></div>
+</div></section>
+
+<section><div class="privacy-band"><h2>Faces and conversations stay yours.</h2>
+<p style="margin:14px 0 20px;max-width:52ch">This prototype never uploads camera or microphone data, and asks for permission only when you press Start. The intended product processes everything on the phone, which is not yet built or tested.</p>
+<button class="btn" data-go="privacy">Read the privacy page</button></div></section>
+</div>
+
+<!-- LISTEN -->
+<div id="v-listen" class="wrap" hidden>
+<div class="listen">
+<div class="phone">
+<div class="seg" role="group" aria-label="Mode">
+<button id="m-demo" aria-pressed="true">Demo mode</button><button id="m-live" aria-pressed="false">Live capture</button></div>
+<div class="banner" id="banner" role="status"></div>
+<div class="stage" id="stage" role="group" aria-label="Camera preview. Tap a speaker frame to select that person. Tap empty space to place a frame.">
+<svg class="scene" id="scene" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="300" height="400" fill="#D9CDB4"/><g stroke="#171614" stroke-width="2.5" fill="#F4EBD8"><circle cx="90" cy="170" r="40"/><circle cx="215" cy="190" r="40"/></g>
+<g fill="#171614"><path d="M40 330q50-100 100 0z"/><path d="M165 340q50-100 100 0z"/></g></svg>
+<video id="vid" playsinline muted hidden></video>
+</div>
+<p class="hint" id="hint"></p>
+<div class="status" aria-label="Session status">
+<div class="st"><b>Selected speaker</b><span id="t-sel"></span></div>
+<div class="st"><b>Camera</b><span class="dot" id="d-cam"></span><span id="t-cam">Off</span></div>
+<div class="st"><b>Microphone</b><span class="dot" id="d-mic"></span><span id="t-mic">Off</span></div>
+<div class="st"><b>Face tracking</b>Manual frames only</div>
+<div class="st"><b>A/V sync</b>Not implemented</div>
+<div class="st"><b>AV-TSE model</b><span id="t-model"></span></div>
+<div class="st"><b>Headphones</b>Not routed in this build</div>
+<div class="st"><b>State</b><span id="t-state"></span></div>
+</div></div>
+<div>
+<div class="target" id="target" aria-live="polite"></div>
+<div class="err" id="err" role="alert" hidden></div>
+<div class="meter"><h3>Microphone input</h3><canvas id="wave" width="600" height="140" role="img" aria-label="Raw microphone level bars"></canvas><p id="lvl" class="note">Not listening.</p></div>
+<div class="meter"><h3>AV-TSE output</h3><div class="nomodel" id="out"></div></div>
+<div class="row" style="margin-top:14px">
+<button class="btn" id="b-start">Start listening</button>
+<button class="btn alt" id="b-next">Select another speaker</button>
+<button class="btn alt" id="b-pause" aria-pressed="false">Pause</button>
+<button class="btn alt" id="b-cap" aria-pressed="false">Captions: off</button>
+<button class="btn alt" id="b-cam">Use front camera</button>
+</div>
+<label class="note" style="display:block;margin-top:14px">Demo only: preview a failure message
+<select id="fail"><option value="">Choose…</option></select></label>
+<div class="card cap" id="caps" hidden>
+<span class="badge sim">Demo transcript: sample text, not speech recognition</span>
+<div id="capbody" style="margin-top:14px"></div></div>
+<p class="note" style="margin-top:16px">Camera and microphone start only when you press Start listening. Nothing is uploaded or stored. <a href="#privacy" data-go="privacy">Privacy details</a></p>
+</div></div></div>
+
+<!-- PRIVACY -->
+<div id="v-privacy" class="wrap" hidden>
+<section><h1 style="font-size:clamp(40px,9vw,88px)">What it does with your camera and mic.</h1>
+<div class="grid3" style="margin-top:28px">
+<div class="card"><h3>Asked when needed</h3><p>Permissions are requested only when you press Start camera and mic.</p></div>
+<div class="card"><h3>Nothing uploaded</h3><p>This page has no network code that sends camera or microphone data anywhere.</p></div>
+<div class="card"><h3>Nothing stored</h3><p>No recording is saved. Stopping releases the camera and microphone.</p></div>
+</div>
+<p style="margin-top:20px;max-width:62ch">Local processing is the intended design for the finished app. It has not been built or tested, so we make no claim yet that extraction runs fully on the phone.</p></section>
+<section><h2 class="sec-h">Status of every feature</h2>
+<div class="card"><table>
+<tr><th>Feature</th><th>Status</th></tr><tr><td>Rear-camera preview, permission-gated, local only</td><td class='ok'>IMPLEMENTED BUT NOT FULLY TESTED</td></tr><tr><td>Manual speaker frames, select, switch, target-lost handling</td><td class='ok'>IMPLEMENTED AND TESTED (state logic; 18 unit tests)</td></tr><tr><td>Raw microphone level and silent/clipping warning</td><td class='ok'>IMPLEMENTED BUT NOT FULLY TESTED</td></tr><tr><td>Thirteen failure messages (preview menu; camera and mic denial are real)</td><td class='ok'>IMPLEMENTED BUT NOT FULLY TESTED</td></tr><tr><td>Demo mode: simulated extraction labelling, demo captions</td><td class='ok'>SIMULATED DEMO</td></tr><tr><td>Automatic face detection and lip tracking</td><td class='ok'>NOT IMPLEMENTED</td></tr><tr><td>Audio-video synchronisation</td><td class='ok'>NOT IMPLEMENTED</td></tr><tr><td>AV-TSE model inference and extracted audio</td><td class='ok'>NOT IMPLEMENTED</td></tr><tr><td>Headphone routing of extracted speech</td><td class='ok'>NOT IMPLEMENTED</td></tr><tr><td>Native Android app on the iQOO 16</td><td class='ok'>NOT IMPLEMENTED</td></tr></table></div>
+<p style="margin-top:16px;color:var(--mut)">No latency, accuracy or battery numbers are shown because none have been measured.</p>
+<button class="btn" data-go="listen" style="margin-top:12px">Try FocusEar</button></section>
+</div>
+</main>
+<footer><div class="wrap">FocusEar is a hackathon concept and prototype. It is a supplementary listening aid, not a medical device or a hearing-aid replacement.</div></footer>
+
+<script>
+/*SESSION_BEGIN*/
+/* FocusEar session logic: pure state, no DOM, no media. Source of truth.
+   tools/sync_session.py inlines this file into index.html. Tested in tests/unit. */
+const FocusSession = (() => {
+  const MSG = {
+    cam_denied: ["Camera permission was denied.", "Allow camera access in your browser’s site settings, then press Start listening."],
+    mic_denied: ["Microphone permission was denied.", "Allow microphone access in site settings, then press Start listening."],
+    no_face: ["No face detected.", "Point the rear camera at the group, then tap the preview to place a frame (manual prototype; no automatic detection)."],
+    target_lost: ["Selected speaker is no longer visible.", "Select the person again. FocusEar never switches to someone else on its own."],
+    mouth_occluded: ["The selected speaker’s mouth is covered.", "Ask them to uncover it or select someone else. Extraction would be unreliable."],
+    face_away: ["Visual tracking is uncertain: the face is turned away.", "Aim the camera at the face or select another person."],
+    no_audio: ["No microphone audio is available.", "Close other apps that use the microphone, then restart listening."],
+    no_sync: ["Audio-video synchronisation is not available.", "Extraction needs aligned audio and video. Not implemented in this prototype."],
+    no_model: ["AV-TSE engine is unavailable. You are viewing the interface demo, not extracted speech.", "No model is connected in this build."],
+    too_slow: ["Processing is too slow for live listening.", "The model cannot keep up on this device. A smaller model or window is needed."],
+    no_output: ["Audio output is unavailable.", "Connect wired headphones or choose another output."],
+    hp_out: ["Headphones disconnected.", "Output is paused. Reconnect headphones, then resume."],
+    low_conf: ["Extraction confidence is low.", "Only shown when a connected model reports a real confidence value. None is connected."],
+  };
+  const create = () => ({ mode: "demo", faces: [{ id: 1, x: 30, y: 42 }, { id: 2, x: 72, y: 47 }],
+    sel: 1, listening: false, paused: false, cam: "off", mic: "off", error: null, log: [] });
+  const has = (s, id) => s.faces.some(f => f.id === id);
+  const fail = (s, code) => { if (MSG[code]) s.error = code; return s; };
+  const clear = s => { s.error = null; return s; };
+  const addFace = (s, x, y) => {
+    if (s.faces.length >= 4) return null;
+    const id = s.faces.reduce((m, f) => Math.max(m, f.id), 0) + 1;
+    s.faces.push({ id, x, y }); if (s.error === "no_face") s.error = null; return id;
+  };
+  const select = (s, id) => {
+    if (!has(s, id)) return s;
+    if (s.sel !== id) s.log.push({ t: "switch", from: s.sel, to: id });
+    s.sel = id; if (s.error === "target_lost" || s.error === "face_away" || s.error === "mouth_occluded") s.error = null; return s;
+  };
+  const next = s => {
+    if (!s.faces.length) return fail(s, "no_face");
+    const i = s.faces.findIndex(f => f.id === s.sel);
+    return select(s, s.faces[(i + 1) % s.faces.length].id);
+  };
+  const loseTarget = s => { s.sel = null; return fail(s, "target_lost"); };
+  const removeFace = (s, id) => {
+    s.faces = s.faces.filter(f => f.id !== id);
+    if (s.sel === id) return loseTarget(s);   // never auto-switch to another person
+    if (!s.faces.length) fail(s, "no_face"); return s;
+  };
+  const setMode = (s, m) => { s.mode = m === "live" ? "live" : "demo"; return s; };
+  const start = s => { s.listening = true; s.paused = false;
+    if (s.mode === "live") fail(s, "no_model"); return s; };   // no model is integrated
+  const stop = s => { s.listening = false; s.paused = false; s.cam = "off"; s.mic = "off"; s.error = null; return s; };
+  const pause = (s, p) => { s.paused = p; return s; };
+  const levelState = (rms, peak) => peak >= 0.99 ? "clipped" : rms < 0.002 ? "silent" : "ok";
+  const label = s => s.sel == null ? "No target selected" : "Listening to Speaker " + s.sel;
+  const modelStatus = () => "Not connected";
+  return { MSG, create, fail, clear, addFace, select, next, loseTarget, removeFace, setMode, start, stop, pause, levelState, label, modelStatus };
+})();
+if (typeof module !== "undefined") module.exports = FocusSession;
+/*SESSION_END*/
+const $=id=>document.getElementById(id);
+const S=FocusSession,views=["home","listen","privacy"];
+function go(v){views.forEach(x=>$("v-"+x).hidden=x!==v);
+document.querySelectorAll(".pill button").forEach(b=>{if(b.dataset.go===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+if(v!=="listen")halt();window.scrollTo(0,0);try{history.replaceState(null,"","#"+v)}catch(e){}}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(g.dataset.go)}});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(views.includes(h))go(h)});
+
+let s=S.create(),stream=null,ac=null,an=null,raf=0,facing="environment",hpCount=0;
+const stage=$("stage"),cv=$("wave"),cx=cv.getContext("2d");
+const lines=[["Could we go over the schedule first?",1],["Sure. I can send the updated version today.",2],["That works. Please include the lab dates.",1]];
+Object.entries(S.MSG).forEach(([k,v])=>{const o=document.createElement("option");o.value=k;o.textContent=v[0];$("fail").appendChild(o)});
+
+function render(){
+stage.querySelectorAll(".mk").forEach(n=>n.remove());
+s.faces.forEach(f=>{const on=f.id===s.sel,b=document.createElement("button");b.className="mk"+(on?" on":"");
+b.style.left=f.x+"%";b.style.top=f.y+"%";
+b.setAttribute("aria-label","Speaker "+f.id+(on?", selected":", not selected")+". Manually placed frame.");
+b.innerHTML="<span>Speaker "+f.id+(on?" ✓ selected":"")+"</span>";
+b.onclick=e=>{e.stopPropagation();S.select(s,f.id);render()};stage.appendChild(b)});
+const demo=s.mode==="demo";
+$("m-demo").setAttribute("aria-pressed",demo);$("m-live").setAttribute("aria-pressed",!demo);
+$("banner").className="banner "+(demo?"demo":"live");
+$("banner").textContent=demo?"DEMO MODE — SIMULATED SPEAKER EXTRACTION":"LIVE CAPTURE — AV-TSE MODEL NOT CONNECTED. Camera and microphone only; no speech is extracted.";
+$("hint").textContent=s.sel==null?"Faces are marked by hand in this prototype. A frame means “selected by you”, not “speaking”.":"Frames are placed manually. A selected frame does not prove that person is speaking.";
+$("target").textContent=S.label(s);$("t-sel").textContent=s.sel==null?"None":"Speaker "+s.sel;
+$("t-model").textContent=S.modelStatus();
+$("t-state").textContent=!s.listening?"Idle":s.paused?"Paused":s.sel==null?"Target lost / not chosen":demo?"Demo (simulated)":"Capturing only";
+$("b-start").textContent=s.listening?"Stop listening":"Start listening";
+$("b-pause").disabled=!s.listening;$("b-pause").textContent=s.paused?"Resume":"Pause";$("b-pause").setAttribute("aria-pressed",s.paused);
+$("out").textContent=demo?"Demo simulation: no audio is produced and nothing is played.":"Model not connected. Nothing is extracted or played.";
+const m=s.error&&S.MSG[s.error];$("err").hidden=!m;if(m)$("err").innerHTML="<b></b><br><span></span>",$("err").children[0].textContent=m[0],$("err").children[2].textContent=m[1];
+$("d-cam").className="dot"+(s.cam==="on"?" live":"");$("t-cam").textContent=s.cam==="on"?"On ("+(facing==="environment"?"rear":"front")+"), local only":"Off";
+$("d-mic").className="dot"+(s.mic==="on"?" live":"");$("t-mic").textContent=s.mic==="on"?"On, raw level":"Off";
+$("capbody").innerHTML=lines.map(([t,n])=>"<p class='"+(n===1?"s1":"")+"'><small>Speaker "+n+(n===s.sel?" (selected)":"")+"</small>"+t+"</p>").join("")}
+
+stage.addEventListener("click",e=>{const r=stage.getBoundingClientRect();
+const id=S.addFace(s,(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100);if(id)S.select(s,id);render()});
+$("b-next").onclick=()=>{S.next(s);render()};
+$("m-demo").onclick=()=>{halt();S.setMode(s,"demo");render()};
+$("m-live").onclick=()=>{halt();S.setMode(s,"live");render()};
+$("fail").onchange=e=>{const c=e.target.value;if(!c)return;if(c==="target_lost")S.loseTarget(s);else S.fail(s,c);if(c==="hp_out")S.pause(s,true);render();e.target.value=""};
+$("b-cap").onclick=()=>{const on=$("caps").hidden;$("caps").hidden=!on;$("b-cap").textContent="Captions: "+(on?"on":"off");$("b-cap").setAttribute("aria-pressed",on)};
+$("b-pause").onclick=()=>{S.pause(s,!s.paused);if(ac)s.paused?ac.suspend():ac.resume();render()};
+$("b-cam").onclick=async()=>{facing=facing==="environment"?"user":"environment";$("b-cam").textContent=facing==="environment"?"Use front camera":"Use rear camera";if(s.listening){release();await capture()}};
+$("b-start").onclick=()=>s.listening?halt():begin();
+
+async function begin(){S.clear(s);S.start(s);render();await capture()}
+async function capture(){
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){S.fail(s,"cam_denied");render();return}
+let v=null,a=null;
+try{v=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing}}})}catch(e){S.fail(s,"cam_denied")}
+try{a=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch(e){if(!s.error||s.error==="no_model")S.fail(s,"mic_denied");else s.mic="off"}
+stream=[...(v?v.getTracks():[]),...(a?a.getTracks():[])];
+if(v){const fm=(v.getVideoTracks()[0].getSettings()||{}).facingMode;$("vid").srcObject=v;$("vid").style.transform=fm==="user"||(!fm&&facing==="user")?"scaleX(-1)":"none";
+$("vid").hidden=false;$("vid").play();$("scene").style.display="none";s.cam="on";s.faces=[];s.sel=null;if(!s.error)S.fail(s,"no_face")}
+if(a){ac=new(window.AudioContext||window.webkitAudioContext)();an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(a).connect(an);s.mic="on";draw()}
+if(s.mode==="live")S.fail(s,"no_model");
+if(!v&&!a)s.listening=false;
+try{hpCount=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==="audiooutput").length}catch(e){}
+render()}
+function release(){if(stream)stream.forEach(t=>t.stop());stream=null;if(ac)ac.close();ac=null;an=null;cancelAnimationFrame(raf);
+$("vid").hidden=true;$("vid").srcObject=null;$("scene").style.display="";idle()}
+function halt(){const was=s.listening||stream;release();const m=s.mode;s=S.create();S.setMode(s,m);if(was)render();else render()}
+if(navigator.mediaDevices&&navigator.mediaDevices.addEventListener)navigator.mediaDevices.addEventListener("devicechange",async()=>{
+if(!s.listening)return;try{const n=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==="audiooutput").length;
+if(hpCount&&n<hpCount){S.fail(s,"hp_out");S.pause(s,true);if(ac)ac.suspend();render()}hpCount=n}catch(e){}});
+
+function idle(){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle=getComputedStyle(document.body).getPropertyValue("--mut");
+for(let i=0;i<60;i++)cx.fillRect(i*10+2,cv.height/2-2,6,4);$("lvl").textContent="Not listening."}
+function draw(){if(!an)return;const t=new Float32Array(an.fftSize);an.getFloatTimeDomainData(t);
+let sum=0,pk=0;for(const x of t){sum+=x*x;pk=Math.max(pk,Math.abs(x))}const rms=Math.sqrt(sum/t.length),st=S.levelState(rms,pk);
+$("lvl").textContent=s.paused?"Paused.":st==="silent"?"Very quiet or silent input. Check the microphone.":st==="clipped"?"Input is clipping. Move the phone away from loud sources.":"Receiving microphone audio. This is the raw mixture, not extracted speech.";
+const d=new Uint8Array(an.frequencyBinCount);an.getByteFrequencyData(d);cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle="#F58220";
+for(let i=0;i<60;i++){const v=d[Math.floor(i*d.length/120)]/255,h=Math.max(4,v*cv.height*.95);cx.fillRect(i*10+2,(cv.height-h)/2,6,h)}
+raf=requestAnimationFrame(draw)}
+render();idle();
+const h0=location.hash.slice(1);if(views.includes(h0))go(h0);
+</script>
+
+</body>
+</html>

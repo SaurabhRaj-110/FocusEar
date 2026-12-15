@@ -1,0 +1,29 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets (never commit)
+.env
+*.key
+*.pem
+
+# Model weights, datasets and personal recordings must never be committed
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.wav
+*.mp4
+*.npz
+*.npy
+gate_test/data/
+eval/data/
+eval/results_private/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+node_modules/

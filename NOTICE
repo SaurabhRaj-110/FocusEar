@@ -1,0 +1,11 @@
+FocusEar
+Copyright (c) 2026 FocusEar contributors. Code and documentation: MIT (see LICENSE).
+
+Third-party works referenced (not bundled in this repository):
+- Falcon: causal audio-visual target-speaker extraction, https://github.com/JusperLee/Falcon.
+  The repository README states that the code and the released weights are licensed under Apache License 2.0
+  (re-verify on each Hugging Face model card before use). Falcon Studio bundles MediaPipe components under
+  Apache 2.0 with their own notices. LRS2, LRS3, VoxCeleb2 and RealSSA datasets have their own terms;
+  the RealSSA-Real card limits use to non-commercial research.
+- Tap2Listen (preprint) and other papers are cited in docs/RELATED_WORK_AND_SOURCES.md and are not reused.
+Model weights are never committed here. See docs/FEASIBILITY_AND_RISKS.md for how to obtain them.
